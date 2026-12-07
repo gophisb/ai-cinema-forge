@@ -18,15 +18,24 @@
 - User wants cinematic realistic video, not only motion graphics.
 - Preserve the user's screenplay and approved sequence exactly.
 
+## Research progress (2026-12-07)
+A preliminary research inventory is recorded in `docs/research/OPEN_MEDIA_STACK_SCAN_2026-12-07.md`.
+- First video baseline candidate: Wan 2.2 TI2V-5B (official repository identifies Apache-2.0 and documents a 24 GB VRAM single-GPU baseline for its 720p path).
+- Secondary video candidate: LongCat-Video (official repository states MIT for model weights; VRAM/runtime still unverified).
+- ComfyUI is the workflow orchestration candidate, not yet installed or approved.
+- FLUX.1 schnell, VoxCPM2, and FFmpeg are candidate supporting components.
+- LTX-2.5, HunyuanVideo 1.5, and SkyReels V2 have additional model-license conditions and are not approved.
+- No hardware host has been selected and no benchmark has been run.
+
 ## Current blocker
 A connected Runway Free workspace has 360 credits, but video generation is not included in that plan. No video was generated and no credits were consumed by the blocked attempt.
 
 ## Next actions
-1. Inventory and verify the user's referenced video-generation tools (the separate list/attachment has not been received in this repository context).
-2. Evaluate ComfyUI and candidate open video models for license, hardware, VRAM, quality, and workflow maturity.
-3. Select a no-cost feasibility route or present a clear cloud-cost estimate before use.
+1. Verify exact model revisions, licenses, and ComfyUI workflow compatibility.
+2. Establish available GPU host specifications or compare no-cost options.
+3. Choose a feasible first-generation route and disclose any cost before using it.
 4. Produce and review one short sample clip.
 5. Only then finalize the application architecture and implementation stack.
 
-## Last verified repository inspection
-The repository initially contained only README.md. Foundation documentation is being added as the first project baseline.
+## Engineering boundary
+No runtime dependencies, custom nodes, generation engines, hosting providers, database, queue, or storage service have been installed or approved by this research.
