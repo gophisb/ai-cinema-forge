@@ -19,23 +19,24 @@
 - Preserve the user's screenplay and approved sequence exactly.
 
 ## Research progress (2026-12-07)
-A preliminary research inventory is recorded in `docs/research/OPEN_MEDIA_STACK_SCAN_2026-12-07.md`.
-- First video baseline candidate: Wan 2.2 TI2V-5B (official repository identifies Apache-2.0 and documents a 24 GB VRAM single-GPU baseline for its 720p path).
-- Secondary video candidate: LongCat-Video (official repository states MIT for model weights; VRAM/runtime still unverified).
-- ComfyUI is the workflow orchestration candidate, not yet installed or approved.
-- FLUX.1 schnell, VoxCPM2, and FFmpeg are candidate supporting components.
+Detailed inventory and verification addendum: `docs/research/OPEN_MEDIA_STACK_SCAN_2026-12-07.md`.
+- Leading first integration route: official ComfyUI workflow for Wan 2.2 TI2V-5B (text-to-video and image-to-video).
+- Wan's official single-GPU 720p path documents at least 24 GB VRAM. Do not assume lower VRAM will work; community offload/quantization configurations need measurement.
+- LongCat-Video supports text-to-video, image-to-video, video continuation and long-video demos; practical VRAM remains unverified.
+- VoxCPM2 lists Arabic support and Apache-2.0 code/weights; Algerian Darija quality is not established.
+- FLUX.1 schnell, FFmpeg, RIFE and Real-ESRGAN remain candidate supporting tools, not installed.
 - LTX-2.5, HunyuanVideo 1.5, and SkyReels V2 have additional model-license conditions and are not approved.
-- No hardware host has been selected and no benchmark has been run.
+- No GPU host has been selected and no benchmark has been run.
 
 ## Current blocker
 A connected Runway Free workspace has 360 credits, but video generation is not included in that plan. No video was generated and no credits were consumed by the blocked attempt.
 
 ## Next actions
-1. Verify exact model revisions, licenses, and ComfyUI workflow compatibility.
+1. Pin exact model revisions, licenses, ComfyUI version and official workflow files.
 2. Establish available GPU host specifications or compare no-cost options.
-3. Choose a feasible first-generation route and disclose any cost before using it.
-4. Produce and review one short sample clip.
-5. Only then finalize the application architecture and implementation stack.
+3. Choose a feasible first-generation route and disclose any cost before use.
+4. Run a technical smoke test, then generate and review one five-second cinematic sample.
+5. Only after feasibility passes, finalize the application architecture and implementation stack.
 
 ## Engineering boundary
 No runtime dependencies, custom nodes, generation engines, hosting providers, database, queue, or storage service have been installed or approved by this research.
