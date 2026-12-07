@@ -1,0 +1,89 @@
+schema_version: 1
+project: AI Cinema Forge
+decision_date: 2026-12-07
+status: curated-not-installed
+policy:
+  paid_apis_allowed: false
+  paid_cloud_jobs_allowed: false
+  model_weights_in_git: false
+  require_exact_revision_before_runtime: true
+  require_separate_code_and_weights_license_review: true
+components:
+  - id: wan22-ti2v-5b
+    role: primary-video-engine
+    upstream: https://github.com/Wan-Video/Wan2.2
+    model: Wan2.2-TI2V-5B
+    license: Apache-2.0
+    status: selected-for-benchmark
+    hardware_baseline: "Official documented 720p single-GPU path: at least 24 GB VRAM"
+  - id: comfyui
+    role: workflow-runtime
+    upstream: https://github.com/Comfy-Org/ComfyUI
+    license: GPL-3.0
+    status: selected-runtime-candidate
+    caveat: "Audit custom nodes separately; pin version before use."
+  - id: flux1-schnell
+    role: reference-image-generation
+    upstream: https://github.com/black-forest-labs/flux
+    license: Apache-2.0
+    status: selected-candidate
+    caveat: "Use schnell only; do not substitute FLUX.1-dev."
+  - id: controlnet
+    role: pose-and-structure-control
+    upstream: https://github.com/lllyasviel/ControlNet
+    license: Apache-2.0
+    status: optional-candidate
+    caveat: "Review each checkpoint license separately."
+  - id: pulid
+    role: character-identity-conditioning
+    upstream: https://github.com/ToTheBeginning/PuLID
+    license: Apache-2.0
+    status: conditional-candidate
+    caveat: "Test base-model compatibility and exact weight terms."
+  - id: voxcpm2
+    role: arabic-speech-generation
+    upstream: https://github.com/OpenBMB/VoxCPM
+    license: Apache-2.0
+    status: selected-for-arabic-benchmark
+    caveat: "Arabic listed; Algerian Darija quality not yet proven."
+  - id: ffmpeg
+    role: timeline-mux-and-mp4-export
+    upstream: https://github.com/FFmpeg/FFmpeg
+    license: LGPL-2.1-or-later-with-build-dependent-GPL-options
+    status: required-utility
+    caveat: "Choose and document build flags and codec obligations."
+  - id: rife
+    role: optional-frame-interpolation
+    upstream: https://github.com/hzwer/ECCV2022-RIFE
+    license: MIT
+    status: optional-postprocess
+  - id: realesrgan
+    role: optional-upscaling
+    upstream: https://github.com/xinntao/Real-ESRGAN
+    license: BSD-3-Clause
+    status: optional-postprocess
+    caveat: "Review individual model weights."
+  - id: longcat-video
+    role: secondary-video-engine
+    upstream: https://github.com/meituan-longcat/LongCat-Video
+    license: MIT
+    status: secondary-benchmark-candidate
+    caveat: "Target VRAM and runtime remain unverified."
+excluded:
+  - id: ltx-2
+    reason: "Model weights use LTX-2.x Community License; requires separate approval."
+  - id: hunyuanvideo-1.5
+    reason: "Community license and territorial/usage restrictions require legal review."
+  - id: skyreels-v2
+    reason: "Community license requires review before adoption."
+  - id: cogvideox
+    reason: "Model-specific license and commercial registration terms require review."
+  - id: liveportrait
+    reason: "Auxiliary face detector model has non-commercial restriction unless replaced or separately licensed."
+runtime:
+  gpu_host: null
+  comfyui_version: null
+  wan_model_revision: null
+  workflow_revision: null
+  tested: false
+  generated_sample: false
