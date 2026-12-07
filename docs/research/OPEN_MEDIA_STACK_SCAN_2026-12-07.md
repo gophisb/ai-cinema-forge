@@ -119,3 +119,45 @@ Primary project repositories and license files linked above; supporting comparis
 - https://github.com/FFmpeg/FFmpeg
 
 Research date: 2026-12-07.
+
+
+## Verification addendum — ComfyUI integration and practical limits (2026-12-07)
+
+### Wan 2.2 TI2V-5B: integration confirmed, hardware statement qualified
+
+- The official Wan repository states TI2V-5B supports both text-to-video and image-to-video, 720p-class 1280x704 output at 24 FPS, and a documented single-GPU path requiring at least 24 GB VRAM (with model offload and CPU text encoder options).
+- The official Wan repository also states that Wan 2.2 was integrated into ComfyUI in July 2025.
+- ComfyUI's official example repository provides separate 5B text-to-video and image-to-video workflow files and identifies the required diffusion model, VAE and text encoder assets.
+- Therefore, integration is not merely speculative: there is an official ComfyUI workflow path. Exact compatibility must still be pinned to a ComfyUI version, workflow revision and model file hashes before a reproducible deployment.
+- Some community memory guides claim much lower VRAM with native offloading or quantized files. These are configuration-specific, not a replacement for the official 24 GB baseline. Do not promise that 8 GB or any particular low-memory GPU will work without a measured smoke test.
+
+### LongCat-Video: strong features, hardware gap remains
+
+- The official repository documents a 13.6B model supporting text-to-video, image-to-video and video continuation, plus long-video and interactive generation demos.
+- The repository describes 720p/30 FPS output and long-video generation, and its published code license is MIT.
+- The repository's public README and requirements list do not establish a reliable minimum VRAM figure. This remains an unresolved hardware gate, not an assumed low-cost alternative.
+- It is therefore a useful second candidate, but it should not displace Wan as the first benchmark until a target-GPU run is measured.
+
+### VoxCPM2: Arabic is listed; Algerian dialect is not proven
+
+- The official repository lists Arabic among 30 supported languages and identifies code and weights as Apache-2.0.
+- The repository advertises voice design/cloning and 48 kHz output.
+- Language inclusion does not guarantee natural Algerian Darija, regional accent, names, or dramatic delivery. A dedicated human-reviewed Arabic/Darija pronunciation and emotion benchmark is mandatory before selection.
+
+### Updated feasibility conclusion
+
+- ComfyUI + Wan 2.2 TI2V-5B is the most evidence-backed first integration route in the current shortlist.
+- Use image-to-video for the first cinematic shot because it lets the project lock a character/location reference before adding motion. Also run a text-to-video control if resources allow.
+- Do not install custom nodes for the first smoke test if the official native workflow covers the needed path. Every custom node expands the dependency and security surface.
+- The benchmark must use a small diagnostic frame count first to prove load → sample → decode → MP4 export. Then run the intended five-second clip and judge visual quality separately.
+- A successful five-frame technical smoke test is not proof of cinematic quality. Keep technical validation and artistic acceptance as separate gates.
+
+### Primary evidence added
+
+- Wan official repository and feature/integration statement: https://github.com/Wan-Video/Wan2.2
+- Wan official Apache-2.0 license: https://github.com/Wan-Video/Wan2.2/blob/main/LICENSE.txt
+- Wan TI2V-5B model card and 24 GB single-GPU guidance: https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B
+- ComfyUI official Wan 2.2 workflows: https://github.com/comfyanonymous/ComfyUI_examples/tree/master/wan22
+- LongCat official repository: https://github.com/meituan-longcat/LongCat-Video
+- LongCat MIT license: https://github.com/meituan-longcat/LongCat-Video/blob/main/LICENSE
+- VoxCPM official repository, languages and license: https://github.com/OpenBMB/VoxCPM
