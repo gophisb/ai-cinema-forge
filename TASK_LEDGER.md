@@ -1,40 +1,55 @@
 # Task Ledger
 
-## M0 — Foundation and feasibility
+## M0 — Foundation, stack curation and feasibility
 
 - [x] Confirm public repository and default branch.
-- [x] Inspect initial repository contents.
+- [x] Inspect initial repository contents and governance files.
 - [x] Record product direction and engineering constraints.
 - [x] Record Runway Free-plan video-generation blocker.
 - [x] Create preliminary open media stack research inventory with primary-source license references.
-- [x] Verify official Wan 2.2 TI2V-5B ↔ ComfyUI workflow path and document hardware caveats.
-- [x] Confirm LongCat-Video feature scope and identify its unresolved VRAM requirement.
+- [x] Verify official Wan 2.2 TI2V-5B ↔ ComfyUI workflow path and hardware caveats.
+- [x] Confirm LongCat-Video feature scope and identify unresolved VRAM requirement.
 - [x] Confirm VoxCPM2 lists Arabic; record Algerian dialect as an unproven benchmark requirement.
-- [ ] Verify shortlisted exact model revisions, full weight licenses, and pinned ComfyUI workflow compatibility.
-- [ ] Establish available GPU host specifications or compare no-cost hosted/community options.
-- [ ] Choose a feasible first-generation route and disclose any cost.
-- [ ] Generate a technical smoke clip, then one five-second cinematic sample.
-- [ ] Review technical validity and visual quality as separate acceptance gates.
+- [x] Curate a small composable stack and document primary/secondary roles.
+- [x] Add machine-readable component registry and model-neutral adapter contract.
+- [ ] Pin exact upstream commits, model revisions, weight hashes and license snapshots.
+- [ ] Establish available GPU host specifications or compare no-cost options.
+- [ ] Pin ComfyUI version and official Wan workflow revision.
+- [ ] Run technical smoke test: model load, sample, decode and MP4 inspection.
+- [ ] Generate and review one five-second cinematic sample.
+- [ ] Complete Arabic MSA / Algerian Darija speech benchmark.
+- [ ] Review technical validity and cinematic quality as separate acceptance gates.
 
 ## M1 — Product specification
+
 - [ ] Approve detailed user journeys and screen map.
 - [ ] Approve project data model and asset lifecycle.
 - [ ] Approve frontend and API architecture based on evidence.
 - [ ] Select storage and job-queue approach only when justified.
 
 ## M2 — MVP implementation
+
 - [ ] Story and screenplay workspace.
 - [ ] Scene breakdown and approval.
 - [ ] Character/location continuity bible.
 - [ ] Shot planner and preview queue.
-- [ ] One generation adapter.
+- [ ] First ComfyUI/Wan adapter.
+- [ ] VoxCPM2 speech adapter after benchmark.
 - [ ] Timeline and MP4 export.
 - [ ] Mobile usability and recovery tests.
 
 ## Decision log
-- No runtime dependencies, custom nodes, generation engines, hosting providers, database, queue, or storage service have been approved.
-- Leading first integration route: official ComfyUI Wan 2.2 TI2V-5B workflow. This is a feasibility candidate, not a deployed or approved runtime.
-- Wan official single-GPU 720p path documents at least 24 GB VRAM; lower-memory community configurations require direct measurement and are not promised.
-- LongCat-Video remains a secondary candidate; its VRAM requirement is unresolved.
-- VoxCPM2 lists Arabic, but Algerian Darija quality is unverified.
-- LTX-2.5, HunyuanVideo 1.5, and SkyReels V2 remain conditional on complete license review.
+
+- Baseline excludes paid APIs, paid subscriptions, credit purchases and paid cloud jobs.
+- Open weights do not provide free GPU compute; no GPU host is selected.
+- Primary video benchmark: Wan 2.2 TI2V-5B; official 720p single-GPU guidance is at least 24 GB VRAM.
+- Workflow runtime candidate: ComfyUI; audit GPL-3.0 obligations and custom nodes separately.
+- Reference-image candidate: FLUX.1 schnell only; do not substitute FLUX.1-dev.
+- ControlNet is optional; checkpoint licenses must be checked individually.
+- PuLID is conditional on base-model compatibility and exact weight license.
+- VoxCPM2 lists Arabic; Algerian Darija quality is unverified.
+- FFmpeg is required for assembly; document build flags and codec licensing.
+- RIFE and Real-ESRGAN are optional post-processors, not mandatory dependencies.
+- LongCat-Video is the secondary candidate; target VRAM/runtime remain unverified.
+- LTX-2.x, HunyuanVideo 1.5, SkyReels V2 and CogVideoX are not approved for the initial baseline pending license/terms review.
+- No upstream source code has been vendored and no runtime dependencies have been installed.
