@@ -7,12 +7,14 @@
 - [x] Record product direction and engineering constraints.
 - [x] Record Runway Free-plan video-generation blocker.
 - [x] Create preliminary open media stack research inventory with primary-source license references.
-- [ ] Obtain and inventory the user's separate list of video-generation tools, if still relevant.
-- [ ] Verify shortlisted model revisions, full weight licenses, and ComfyUI workflow compatibility.
+- [x] Verify official Wan 2.2 TI2V-5B ↔ ComfyUI workflow path and document hardware caveats.
+- [x] Confirm LongCat-Video feature scope and identify its unresolved VRAM requirement.
+- [x] Confirm VoxCPM2 lists Arabic; record Algerian dialect as an unproven benchmark requirement.
+- [ ] Verify shortlisted exact model revisions, full weight licenses, and pinned ComfyUI workflow compatibility.
 - [ ] Establish available GPU host specifications or compare no-cost hosted/community options.
 - [ ] Choose a feasible first-generation route and disclose any cost.
-- [ ] Generate one short sample clip.
-- [ ] Review sample quality and record findings.
+- [ ] Generate a technical smoke clip, then one five-second cinematic sample.
+- [ ] Review technical validity and visual quality as separate acceptance gates.
 
 ## M1 — Product specification
 - [ ] Approve detailed user journeys and screen map.
@@ -31,5 +33,8 @@
 
 ## Decision log
 - No runtime dependencies, custom nodes, generation engines, hosting providers, database, queue, or storage service have been approved.
-- Preliminary first-test shortlist: Wan 2.2 TI2V-5B, LongCat-Video, ComfyUI, FLUX.1 schnell, VoxCPM2, and FFmpeg. This is a research shortlist, not an adoption decision.
+- Leading first integration route: official ComfyUI Wan 2.2 TI2V-5B workflow. This is a feasibility candidate, not a deployed or approved runtime.
+- Wan official single-GPU 720p path documents at least 24 GB VRAM; lower-memory community configurations require direct measurement and are not promised.
+- LongCat-Video remains a secondary candidate; its VRAM requirement is unresolved.
+- VoxCPM2 lists Arabic, but Algerian Darija quality is unverified.
 - LTX-2.5, HunyuanVideo 1.5, and SkyReels V2 remain conditional on complete license review.
