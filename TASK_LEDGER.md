@@ -21,7 +21,7 @@
 - [ ] Pin exact upstream commits, model revisions, weight hashes and license snapshots.
 - [ ] Establish available GPU host specifications or compare no-cost options.
 - [x] Pin ComfyUI source commit and official Wan 2.2 workflow-template repository commit.
-- [ ] Run technical smoke test: model load, sample, decode and MP4 inspection (requires separate user approval).
+- [ ] Run technical smoke test in Kaggle: model load, sample, decode and MP4 inspection (requires the user to start the GPU notebook session).
 - [ ] Generate and review one five-second cinematic sample.
 - [ ] Complete Arabic MSA / Algerian Darija speech benchmark.
 - [ ] Review technical validity and cinematic quality as separate acceptance gates.
@@ -67,3 +67,5 @@
 - [x] Correct the ComfyUI SaveVideo dynamic-combo API input and remove a widget-only KSampler field.
 - [x] Add native-node preflight, ComfyUI job diagnostics, FFprobe validation and SHA-256 provenance output.
 - [ ] Execute the corrected notebook on a Kaggle GPU and inspect the first MP4 (not yet run).
+
+- [x] Merge the corrected first-video notebook and its operating instructions into `main` (PR #4).
