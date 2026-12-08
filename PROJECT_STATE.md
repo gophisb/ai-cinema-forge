@@ -65,12 +65,12 @@ The detailed initial research remains in docs/research/OPEN_MEDIA_STACK_SCAN_202
 
 ## Current blocker
 
-No GPU host has been selected. No exact model/workflow revisions are pinned. No benchmark has been run. No engine has been installed or integrated. The earlier Runway Free video-generation attempt was blocked by plan entitlement; no paid generation was performed. The GitHub-to-Kaggle sync scaffold awaits the two Kaggle secrets and a manual no-run validation.
+Kaggle free GPU is the selected first-test route, but an actual GPU session has not yet been allocated. The corrected notebook pins the ComfyUI and official workflow-template commits and resolves exact public model revisions at runtime. No benchmark has been run, no generation engine has been exercised, and no MP4 has been produced. The earlier Runway Free video-generation attempt was blocked by plan entitlement; no paid generation was performed. The optional GitHub-to-Kaggle sync scaffold still requires credentials, but it is not needed for the direct notebook import/run path.
 
 ## Next actions
 
-1. Add `KAGGLE_USERNAME` and `KAGGLE_KEY` as GitHub Actions repository secrets; do not send either value in chat.
-2. Run the manual sync workflow; verify that the notebook is saved privately on Kaggle and not executed.
+1. Import the corrected notebook from `main` into Kaggle; no Kaggle API key or GitHub Actions secret is needed for this route.
+2. Set Accelerator to an available NVIDIA GPU and Internet to On; verify the preflight passes.
 3. Run the corrected single-notebook Kaggle smoke test with an approved still image and prompt.
 4. [x] Pin the ComfyUI source commit and official Wan 2.2 workflow-template commit; resolve and record exact model revisions at runtime.
 5. Establish actual target GPU specifications or compare no-cost hosted/community options without assuming availability.
@@ -86,7 +86,7 @@ The curated stack remains documentation/configuration only. No upstream code has
 
 ## First-video execution preparation (2026-12-08)
 
-A corrected notebook is prepared on branch `fix/wan22-kaggle-first-video`:
+The corrected notebook was merged into `main` through PR #4 (merge commit `a18ac371f3f6d49825df557f86de55f3c8d32543`):
 - `experiments/kaggle/wan22_i2v_smoke_test.ipynb` now pins ComfyUI commit `5732bd4cd573ea2760cd7d1965acf80909e0945d` and the official workflow-template repository commit `6c27c3440b9a553b6eac75a6f1cbccf31fcb955a`.
 - Corrected the text-encoder source to `Comfy-Org/Wan_2.1_ComfyUI_repackaged`, matching the official ComfyUI Wan 2.2 template.
 - Removed the full second copy of downloaded model weights; files are moved into their final model directories.
