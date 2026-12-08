@@ -27,7 +27,8 @@ jobs:
       - name: Install Kaggle CLI
         run: |
           python -m pip install --upgrade pip
-          python -m pip install kaggle
+          python -m pip install six kaggle
+          python -m pip show six
           kaggle kernels push --help | grep -F -- "--no-run"
 
       - name: Prepare account-specific notebook metadata
