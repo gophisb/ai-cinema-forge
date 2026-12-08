@@ -12,6 +12,21 @@ This is an experiment notebook, not an application runtime. It uses Kaggle's fre
 5. In the upload cell, select the approved story still image. The next cells launch ComfyUI on localhost, submit the Wan workflow, wait for completion, and preview the MP4 inside the notebook.
 6. Download the MP4 from Kaggle before the session expires. Kaggle temporary storage is not permanent.
 
+## GitHub → Kaggle sync (safe, no execution)
+
+The repository now includes a manual GitHub Actions workflow at `.github/workflows/kaggle-sync.yml`. Its only action is to save the notebook as a Kaggle version using `kaggle kernels push --no-run`. It does **not** start the notebook, download model weights, allocate a GPU session, or generate a video.
+
+One-time setup:
+
+1. In Kaggle, create/download your API credentials from [Kaggle API settings](https://www.kaggle.com/settings/api). Use the username and key from the downloaded `kaggle.json`; never upload that file to GitHub.
+2. In the GitHub repository, open **Settings → Secrets and variables → Actions**.
+3. Add two repository secrets named exactly `KAGGLE_USERNAME` and `KAGGLE_KEY`. Put your Kaggle username in the first and the API key in the second.
+4. Open the repository's **Actions** tab, choose **Sync Kaggle notebook (no execution)**, and select **Run workflow**.
+
+The workflow fills the Kaggle account name into `kernel-metadata.json` at runtime; the committed metadata contains only a placeholder. The Kaggle notebook is created as private. The workflow is manual-only and uses read-only GitHub repository permissions.
+
+**Important:** a later workflow that actually runs Wan on GPU must be a separate, explicit step with a separate approval. Do not change this sync workflow to remove `--no-run` as a shortcut.
+
 ## What this test produces
 
 - Input: one still image and a restrained motion prompt.
@@ -26,6 +41,7 @@ This is an experiment notebook, not an application runtime. It uses Kaggle's fre
 - The notebook clones ComfyUI from its upstream main branch and records the exact checked-out commit when run. This is a smoke-test convenience; pin a reviewed commit before production use.
 - No model weights or generated MP4s are committed to this repository.
 - Kaggle's free GPU availability is limited and may queue or be unavailable. No paid fallback is configured.
+- Kaggle API credentials are supplied only as GitHub Actions secrets; they must never be printed, committed, or pasted into chat.
 
 ## Upstream references
 
@@ -33,6 +49,7 @@ This is an experiment notebook, not an application runtime. It uses Kaggle's fre
 - [ComfyUI](https://github.com/Comfy-Org/ComfyUI)
 - [Comfy-Org Wan 2.2 repackaged weights](https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged)
 - [Kaggle notebook GPU documentation](https://www.kaggle.com/docs/notebooks)
+- [Kaggle CLI kernel push reference](https://github.com/Kaggle/kaggle-cli/blob/main/docs/kernels.md)
 - [Tested low-VRAM 15 GB workflow reference](https://huggingface.co/myyinyue/wan22-comfyui-workflows)
 
 ## Acceptance gate

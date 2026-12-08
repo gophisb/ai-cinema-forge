@@ -1,0 +1,62 @@
+name: Sync Kaggle notebook (no execution)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kaggle-notebook-sync
+  cancel-in-progress: false
+
+jobs:
+  sync-notebook:
+    name: Save notebook version on Kaggle without running it
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Kaggle CLI
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install kaggle
+          kaggle kernels push --help | grep -F -- "--no-run"
+
+      - name: Prepare account-specific notebook metadata
+        env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          username = os.environ.get("KAGGLE_USERNAME", "").strip()
+          if not username:
+              raise SystemExit("Missing GitHub Actions secret: KAGGLE_USERNAME")
+          if "/" in username or any(ch.isspace() for ch in username):
+              raise SystemExit("KAGGLE_USERNAME must be the Kaggle account username only.")
+
+          path = Path("experiments/kaggle/kernel-metadata.json")
+          metadata = json.loads(path.read_text(encoding="utf-8"))
+          metadata["id"] = metadata["id"].replace("__KAGGLE_USERNAME__", username, 1)
+          if "__KAGGLE_USERNAME__" in metadata["id"]:
+              raise SystemExit("Kaggle username placeholder was not resolved.")
+          path.write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
+          PY
+
+      - name: Save notebook version on Kaggle without execution
+        env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+        run: |
+          test -n "$KAGGLE_KEY" || { echo "Missing GitHub Actions secret: KAGGLE_KEY"; exit 1; }
+          kaggle kernels push -p experiments/kaggle --no-run

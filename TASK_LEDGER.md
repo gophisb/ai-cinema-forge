@@ -12,10 +12,16 @@
 - [x] Confirm VoxCPM2 lists Arabic; record Algerian dialect as an unproven benchmark requirement.
 - [x] Curate a small composable stack and document primary/secondary roles.
 - [x] Add machine-readable component registry and model-neutral adapter contract.
+- [x] Add manual GitHub Actions → Kaggle notebook sync scaffold using `--no-run` only.
+- [x] Add private Kaggle notebook metadata template and secret-handling instructions.
+- [x] Record sync-only boundary and unverified status in project state.
+- [ ] Configure Kaggle credentials as GitHub Actions secrets.
+- [ ] Run sync-only workflow and verify notebook is saved on Kaggle without execution.
+- [ ] Refactor notebook inputs so a future approved run can be non-interactive.
 - [ ] Pin exact upstream commits, model revisions, weight hashes and license snapshots.
 - [ ] Establish available GPU host specifications or compare no-cost options.
 - [ ] Pin ComfyUI version and official Wan workflow revision.
-- [ ] Run technical smoke test: model load, sample, decode and MP4 inspection.
+- [ ] Run technical smoke test: model load, sample, decode and MP4 inspection (requires separate user approval).
 - [ ] Generate and review one five-second cinematic sample.
 - [ ] Complete Arabic MSA / Algerian Darija speech benchmark.
 - [ ] Review technical validity and cinematic quality as separate acceptance gates.
@@ -48,8 +54,10 @@
 - ControlNet is optional; checkpoint licenses must be checked individually.
 - PuLID is conditional on base-model compatibility and exact weight license.
 - VoxCPM2 lists Arabic; Algerian Darija quality is unverified.
-- FFmpeg is required for assembly; document build flags and codec licensing.
+- FFmpeg is required for assembly; document build flags and codec obligations.
 - RIFE and Real-ESRGAN are optional post-processors, not mandatory dependencies.
 - LongCat-Video is the secondary candidate; target VRAM/runtime remain unverified.
 - LTX-2.x, HunyuanVideo 1.5, SkyReels V2 and CogVideoX are not approved for the initial baseline pending license/terms review.
+- Kaggle sync is manual-only and must retain `--no-run`; any GPU execution requires a separate explicit approval.
+- Kaggle credentials belong only in GitHub Actions secrets; never commit `kaggle.json`, keys or tokens.
 - No upstream source code has been vendored and no runtime dependencies have been installed.
