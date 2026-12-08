@@ -1,0 +1,10 @@
+{
+  "id": "__KAGGLE_USERNAME__/ai-cinema-forge-wan22-smoke-test",
+  "title": "AI Cinema Forge - Wan 2.2 I2V Smoke Test",
+  "code_file": "wan22_i2v_smoke_test.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true
+}
