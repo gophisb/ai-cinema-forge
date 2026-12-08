@@ -71,10 +71,10 @@ No GPU host has been selected. No exact model/workflow revisions are pinned. No 
 
 1. Add `KAGGLE_USERNAME` and `KAGGLE_KEY` as GitHub Actions repository secrets; do not send either value in chat.
 2. Run the manual sync workflow; verify that the notebook is saved privately on Kaggle and not executed.
-3. Refactor the notebook to accept approved image/prompt inputs non-interactively before designing any run workflow.
-4. Pin exact upstream commits, model revisions, weight files/hashes and license snapshots for the primary route.
+3. Run the corrected single-notebook Kaggle smoke test with an approved still image and prompt.
+4. [x] Pin the ComfyUI source commit and official Wan 2.2 workflow-template commit; resolve and record exact model revisions at runtime.
 5. Establish actual target GPU specifications or compare no-cost hosted/community options without assuming availability.
-6. Only after a separate explicit approval, run a minimal ComfyUI + official Wan TI2V-5B technical smoke test.
+6. Run the short Wan TI2V-5B test from Kaggle only when the user starts the GPU notebook session.
 7. Generate and review one five-second image-to-video cinematic sample.
 8. Benchmark VoxCPM2 with Arabic MSA and Algerian Darija sample text.
 9. Only after feasibility passes, implement the model-neutral adapter and application architecture.
@@ -82,3 +82,16 @@ No GPU host has been selected. No exact model/workflow revisions are pinned. No 
 ## Engineering boundary
 
 The curated stack remains documentation/configuration only. No upstream code has been vendored, no models downloaded, no paid services used, no cloud resources provisioned, and no generation job launched.
+
+
+## First-video execution preparation (2026-12-08)
+
+A corrected notebook is prepared on branch `fix/wan22-kaggle-first-video`:
+- `experiments/kaggle/wan22_i2v_smoke_test.ipynb` now pins ComfyUI commit `5732bd4cd573ea2760cd7d1965acf80909e0945d` and the official workflow-template repository commit `6c27c3440b9a553b6eac75a6f1cbccf31fcb955a`.
+- Corrected the text-encoder source to `Comfy-Org/Wan_2.1_ComfyUI_repackaged`, matching the official ComfyUI Wan 2.2 template.
+- Removed the full second copy of downloaded model weights; files are moved into their final model directories.
+- Corrected the ComfyUI API graph: removed the unsupported KSampler widget-only field and used the SaveVideo dynamic-combo API input `format.codec`.
+- Added native-node preflight, local-only ComfyUI startup, queue/history diagnostics, MP4/FFprobe validation, SHA-256 and provenance output.
+- Target output is a short 480×832, 49-frame, 24-fps test clip.
+
+**Execution status:** preparation only. No Kaggle GPU job has been started, no model download has been performed in a live GPU session, and no MP4 has been generated yet. Kaggle GPU availability and the end-to-end workflow remain unverified. The user's next action is to import the corrected notebook and run it with GPU and Internet enabled.

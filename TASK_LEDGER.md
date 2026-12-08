@@ -17,10 +17,10 @@
 - [x] Record sync-only boundary and unverified status in project state.
 - [ ] Configure Kaggle credentials as GitHub Actions secrets.
 - [ ] Run sync-only workflow and verify notebook is saved on Kaggle without execution.
-- [ ] Refactor notebook inputs so a future approved run can be non-interactive.
+- [x] Refactor the notebook into a single guided Kaggle run with one approved reference-image upload.
 - [ ] Pin exact upstream commits, model revisions, weight hashes and license snapshots.
 - [ ] Establish available GPU host specifications or compare no-cost options.
-- [ ] Pin ComfyUI version and official Wan workflow revision.
+- [x] Pin ComfyUI source commit and official Wan 2.2 workflow-template repository commit.
 - [ ] Run technical smoke test: model load, sample, decode and MP4 inspection (requires separate user approval).
 - [ ] Generate and review one five-second cinematic sample.
 - [ ] Complete Arabic MSA / Algerian Darija speech benchmark.
@@ -61,3 +61,9 @@
 - Kaggle sync is manual-only and must retain `--no-run`; any GPU execution requires a separate explicit approval.
 - Kaggle credentials belong only in GitHub Actions secrets; never commit `kaggle.json`, keys or tokens.
 - No upstream source code has been vendored and no runtime dependencies have been installed.
+
+- [x] Fix duplicate full-size model download/copy in the Kaggle notebook.
+- [x] Correct the text encoder repository to match the official Wan 2.2 ComfyUI template.
+- [x] Correct the ComfyUI SaveVideo dynamic-combo API input and remove a widget-only KSampler field.
+- [x] Add native-node preflight, ComfyUI job diagnostics, FFprobe validation and SHA-256 provenance output.
+- [ ] Execute the corrected notebook on a Kaggle GPU and inspect the first MP4 (not yet run).

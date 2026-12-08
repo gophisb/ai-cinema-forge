@@ -1,57 +1,50 @@
-# Wan 2.2 — first free GPU test (Kaggle)
+# Wan 2.2 — first cinematic MP4 test (Kaggle)
 
-This is an experiment notebook, not an application runtime. It uses Kaggle's free GPU allocation if available, ComfyUI and Wan 2.2 TI2V-5B. No paid API, subscription, credits, Hugging Face token, or public tunnel is used.
+The single-notebook route for the first real video sample is:
+
+- Notebook: `wan22_i2v_smoke_test.ipynb`
+- Engine: ComfyUI native nodes + Wan 2.2 TI2V-5B
+- Input: one approved still image and a restrained shot prompt
+- First output target: portrait 480×832, 49 frames at 24 fps (about 2 seconds)
+- Output: `/kaggle/working/ai_cinema_forge_first_video.mp4`
+- Provenance: `ai_cinema_forge_first_video_provenance.json`
 
 ## Run from Android
 
-1. Open the notebook file in this repository and download the raw `.ipynb` file:
-   [wan22_i2v_smoke_test.ipynb](https://github.com/gophisb/ai-cinema-forge/blob/main/experiments/kaggle/wan22_i2v_smoke_test.ipynb)
-2. Open [Kaggle Notebooks](https://www.kaggle.com/code) and create/import the downloaded notebook.
-3. In notebook settings, set Accelerator to **GPU T4 x1** (or the free GPU currently offered) and Internet to **On**. Availability is quota/queue dependent.
-4. Run cells in order. The model download is about 18 GB; allow time and data.
-5. In the upload cell, select the approved story still image. The next cells launch ComfyUI on localhost, submit the Wan workflow, wait for completion, and preview the MP4 inside the notebook.
-6. Download the MP4 from Kaggle before the session expires. Kaggle temporary storage is not permanent.
+1. Download the notebook as a raw `.ipynb` file from this repository.
+2. Open [Kaggle Notebooks](https://www.kaggle.com/code) and import/upload that notebook.
+3. In notebook options, set **Accelerator = GPU T4 x1** (or another available NVIDIA GPU) and **Internet = On**.
+4. Run the cells from top to bottom.
+5. In the upload cell, choose the approved still image for the shot.
+6. Wait for generation and MP4 validation. Download `ai_cinema_forge_first_video.mp4` from the notebook output or `/kaggle/working` file browser before the session expires.
 
-## GitHub → Kaggle sync (safe, no execution)
+The notebook pins the ComfyUI source commit, resolves and records exact Hugging Face model revisions at runtime, downloads model files once into their final storage, checks required native nodes, and validates the MP4 with FFprobe. It does not use the GitHub Actions Kaggle-sync workflow.
 
-The repository now includes a manual GitHub Actions workflow at `.github/workflows/kaggle-sync.yml`. Its only action is to save the notebook as a Kaggle version using `kaggle kernels push --no-run`. It does **not** start the notebook, download model weights, allocate a GPU session, or generate a video.
+## Hardware, storage and free-compute limits
 
-One-time setup:
+- The model files total about 17 GB. The notebook stops before download if free working storage is below 19.5 GiB.
+- The first test is deliberately short and low-resolution to reduce compute demand; quality is not representative of a final film.
+- Kaggle free GPU allocation and quotas are variable. A GPU session is not guaranteed.
+- No paid fallback, paid API, subscription, credit purchase, public tunnel, Kaggle API key, or GitHub secret is used.
+- A phone is the control/review device; it does not run the video model locally.
 
-1. In Kaggle, create/download your API credentials from [Kaggle API settings](https://www.kaggle.com/settings/api). Use the username and key from the downloaded `kaggle.json`; never upload that file to GitHub.
-2. In the GitHub repository, open **Settings → Secrets and variables → Actions**.
-3. Add two repository secrets named exactly `KAGGLE_USERNAME` and `KAGGLE_KEY`. Put your Kaggle username in the first and the API key in the second.
-4. Open the repository's **Actions** tab, choose **Sync Kaggle notebook (no execution)**, and select **Run workflow**.
+## Security and recovery
 
-The workflow fills the Kaggle account name into `kernel-metadata.json` at runtime; the committed metadata contains only a placeholder. The Kaggle notebook is created as private. The workflow is manual-only and uses read-only GitHub repository permissions.
+- ComfyUI binds to `127.0.0.1` only.
+- No credentials are requested or printed.
+- Model weights and generated media stay outside Git.
+- The generated MP4 and provenance JSON are separate output files; a failed generation does not overwrite repository assets.
 
-**Important:** a later workflow that actually runs Wan on GPU must be a separate, explicit step with a separate approval. Do not change this sync workflow to remove `--no-run` as a shortcut.
+## GitHub → Kaggle sync (optional, no execution)
 
-## What this test produces
-
-- Input: one still image and a restrained motion prompt.
-- Engine: Wan 2.2 TI2V-5B through native ComfyUI nodes.
-- First-pass output: portrait 480x832, 49 frames at 24 fps (about 2 seconds).
-- Hardware: intended for Kaggle T4 16 GB with ComfyUI low-VRAM mode. This is a feasibility experiment, not a guarantee that every free session will be allocated or finish successfully.
-
-## Security and cost boundary
-
-- ComfyUI listens only on `127.0.0.1`; no Pinggy/ngrok/Cloudflare public tunnel is created.
-- No access token or secret is required for the public model files.
-- The notebook clones ComfyUI from its upstream main branch and records the exact checked-out commit when run. This is a smoke-test convenience; pin a reviewed commit before production use.
-- No model weights or generated MP4s are committed to this repository.
-- Kaggle's free GPU availability is limited and may queue or be unavailable. No paid fallback is configured.
-- Kaggle API credentials are supplied only as GitHub Actions secrets; they must never be printed, committed, or pasted into chat.
-
-## Upstream references
-
-- [Wan 2.2 official model](https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B)
-- [ComfyUI](https://github.com/Comfy-Org/ComfyUI)
-- [Comfy-Org Wan 2.2 repackaged weights](https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged)
-- [Kaggle notebook GPU documentation](https://www.kaggle.com/docs/notebooks)
-- [Kaggle CLI kernel push reference](https://github.com/Kaggle/kaggle-cli/blob/main/docs/kernels.md)
-- [Tested low-VRAM 15 GB workflow reference](https://huggingface.co/myyinyue/wan22-comfyui-workflows)
+The separate `.github/workflows/kaggle-sync.yml` workflow only uploads a private Kaggle notebook version using `kaggle kernels push --no-run`. It does not allocate a GPU or generate video. It is not required for the manual import/run path above. Never remove `--no-run` as a shortcut.
 
 ## Acceptance gate
 
-A test passes only when the MP4 exists, FFprobe can read its codec/dimensions/frame rate/duration, and a human approves motion quality and identity preservation. A notebook starting successfully is not a successful video-generation result.
+A run counts as a generated sample only when:
+1. An MP4 file exists and can be opened.
+2. FFprobe reads its duration, dimensions, frame rate and codec.
+3. The creator reviews motion, identity preservation and visual artifacts.
+4. The prompt, input-image checksum, model revisions, ComfyUI revision and output checksum are recorded.
+
+A notebook starting, downloading weights, or queueing a job is not by itself a successful video-generation result.
