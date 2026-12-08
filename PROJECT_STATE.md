@@ -44,6 +44,17 @@ Not approved for the initial baseline:
 - CogVideoX pending model-specific license/registration review.
 - LivePortrait pending review/replacement of restricted auxiliary face-detector weights.
 
+## Kaggle sync integration (2026-12-08)
+
+A reversible integration scaffold was added on branch `feat/kaggle-github-sync`:
+- `.github/workflows/kaggle-sync.yml` — manual-only GitHub Actions workflow.
+- `experiments/kaggle/kernel-metadata.json` — private Kaggle notebook metadata with a username placeholder.
+- `experiments/kaggle/README.md` — setup and security instructions.
+
+The workflow installs Kaggle CLI, resolves the account placeholder at runtime from the `KAGGLE_USERNAME` secret, and calls `kaggle kernels push --no-run`. It cannot execute the notebook or allocate a GPU session. The API key is read from the `KAGGLE_KEY` GitHub Actions secret and is not stored in Git.
+
+**Verification status:** files are committed on the feature branch, but the workflow has not been run because Kaggle credentials have not been configured. No Kaggle upload, notebook execution, GPU allocation, model download, or video generation has been performed. The current notebook still requires a manual image upload and is not yet an unattended video pipeline.
+
 ## Research evidence
 
 The detailed initial research remains in docs/research/OPEN_MEDIA_STACK_SCAN_2026-12-07.md.
@@ -54,17 +65,20 @@ The detailed initial research remains in docs/research/OPEN_MEDIA_STACK_SCAN_202
 
 ## Current blocker
 
-No GPU host has been selected. No exact model/workflow revisions are pinned. No benchmark has been run. No engine has been installed or integrated. The earlier Runway Free video-generation attempt was blocked by plan entitlement; no paid generation was performed.
+No GPU host has been selected. No exact model/workflow revisions are pinned. No benchmark has been run. No engine has been installed or integrated. The earlier Runway Free video-generation attempt was blocked by plan entitlement; no paid generation was performed. The GitHub-to-Kaggle sync scaffold awaits the two Kaggle secrets and a manual no-run validation.
 
 ## Next actions
 
-1. Pin exact upstream commits, model revisions, weight files/hashes and license snapshots for the primary route.
-2. Establish actual target GPU specifications or compare no-cost hosted/community options without assuming availability.
-3. Run a minimal ComfyUI + official Wan TI2V-5B technical smoke test.
-4. Generate and review one five-second image-to-video cinematic sample.
-5. Benchmark VoxCPM2 with Arabic MSA and Algerian Darija sample text.
-6. Only after feasibility passes, implement the model-neutral adapter and application architecture.
+1. Add `KAGGLE_USERNAME` and `KAGGLE_KEY` as GitHub Actions repository secrets; do not send either value in chat.
+2. Run the manual sync workflow; verify that the notebook is saved privately on Kaggle and not executed.
+3. Refactor the notebook to accept approved image/prompt inputs non-interactively before designing any run workflow.
+4. Pin exact upstream commits, model revisions, weight files/hashes and license snapshots for the primary route.
+5. Establish actual target GPU specifications or compare no-cost hosted/community options without assuming availability.
+6. Only after a separate explicit approval, run a minimal ComfyUI + official Wan TI2V-5B technical smoke test.
+7. Generate and review one five-second image-to-video cinematic sample.
+8. Benchmark VoxCPM2 with Arabic MSA and Algerian Darija sample text.
+9. Only after feasibility passes, implement the model-neutral adapter and application architecture.
 
 ## Engineering boundary
 
-The curated stack is documentation/configuration only. No upstream code has been vendored, no dependencies installed, no models downloaded, no cloud resources provisioned, and no generation job launched.
+The curated stack remains documentation/configuration only. No upstream code has been vendored, no models downloaded, no paid services used, no cloud resources provisioned, and no generation job launched.
