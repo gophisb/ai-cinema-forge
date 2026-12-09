@@ -48,3 +48,17 @@ A run counts as a generated sample only when:
 4. The prompt, input-image checksum, model revisions, ComfyUI revision and output checksum are recorded.
 
 A notebook starting, downloading weights, or queueing a job is not by itself a successful video-generation result.
+
+
+## Seven-shot Duaa story notebook
+
+For the user's seven-scene fictional story, use `duaa_story_7shots.ipynb` instead of the single-image smoke test:
+
+- Text-to-video: no uploaded reference image is required; the optional Wan start-image input is omitted.
+- Seven short portrait clips: 480×832, 65 frames each, 24 fps.
+- Assembly: FFmpeg.
+- Arabic narration: `edge-tts==7.4.2`, Microsoft online voice `ar-DZ-IsmaelNeural` (no API key; narration text is sent to the service).
+- Background: locally synthesized soft bowed-string-like ambient bed, not a real cello recording.
+- Final output: `/kaggle/working/ai_cinema_forge_duaa_story.mp4`.
+
+Import this notebook into Kaggle, enable GPU and Internet, then run all cells from top to bottom. It does not use the GitHub Actions sync workflow or Kaggle API credentials. The notebook has not yet been executed on a live Kaggle GPU; visual continuity between independently generated shots is not guaranteed.
