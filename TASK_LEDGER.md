@@ -69,3 +69,17 @@
 - [ ] Execute the corrected notebook on a Kaggle GPU and inspect the first MP4 (not yet run).
 
 - [x] Merge the corrected first-video notebook and its operating instructions into `main` (PR #4).
+
+
+## Duaa seven-shot production path (2026-12-09)
+
+- [x] Inspect current `main` and preserve the existing single-image smoke-test notebook.
+- [x] Verify the pinned ComfyUI Wan 2.2 latent node supports an optional start image, enabling text-to-video with no uploaded still.
+- [x] Add `experiments/kaggle/duaa_story_7shots.ipynb` on branch `feat/duaa-seven-shot-t2v`.
+- [x] Include seven fictional, non-graphic shot prompts, portrait clip generation, FFmpeg assembly, Algerian Arabic TTS via `edge-tts==7.4.2`, synthetic ambient music, and FFprobe validation.
+- [x] Syntax-check notebook Python cells and validate notebook JSON.
+- [ ] Import and run the seven-shot notebook on Kaggle GPU.
+- [ ] Inspect generated MP4 for motion quality, visual consistency, audio sync, and story fidelity.
+- [ ] Revise individual prompts or shots only after reviewing actual outputs.
+
+The Kaggle GPU run remains a manual user-started step; no paid cloud job or API has been authorized.
