@@ -95,3 +95,15 @@ The corrected notebook was merged into `main` through PR #4 (merge commit `a18ac
 - Target output is a short 480×832, 49-frame, 24-fps test clip.
 
 **Execution status:** preparation only. No Kaggle GPU job has been started, no model download has been performed in a live GPU session, and no MP4 has been generated yet. Kaggle GPU availability and the end-to-end workflow remain unverified. The user's next action is to import the corrected notebook and run it with GPU and Internet enabled.
+
+
+## Seven-shot Duaa story preparation (2026-12-09)
+
+Added `experiments/kaggle/duaa_story_7shots.ipynb` on branch `feat/duaa-seven-shot-t2v` as a reversible story-specific text-to-video path:
+- Uses the pinned ComfyUI revision and Wan 2.2 TI2V-5B model files already used by the first-video notebook.
+- Omits the optional Wan start-image input, allowing text-to-video without asking the user to upload a still.
+- Defines the seven fictional Duaa scenes with non-graphic respectful framing.
+- Generates seven short portrait clips, assembles them with FFmpeg, adds Arabic narration using the online Algerian voice `ar-DZ-IsmaelNeural` through pinned `edge-tts==7.4.2`, and adds a locally synthesized bowed-string-like ambient bed.
+- The notebook explicitly discloses that narration text is sent to Microsoft Edge TTS and that the synthetic music is not a real cello recording.
+
+**Execution status:** notebook authored and JSON-serialized; Python cells are syntax-checked locally. It has NOT been run on Kaggle. No GPU has been allocated, no model weights downloaded in a live session, and no video has been generated. Character identity may drift across independent text-to-video shots. The next required action is to import the notebook into Kaggle, enable GPU and Internet, and run it.
