@@ -83,3 +83,18 @@
 - [ ] Revise individual prompts or shots only after reviewing actual outputs.
 
 The Kaggle GPU run remains a manual user-started step; no paid cloud job or API has been authorized.
+
+
+## Meta AI research integration (2026-12-10)
+
+- [x] Review the official Meta AI Research index and relevant official repositories/publications.
+- [x] Add `skills/meta-ai-research-intelligence/SKILL.md` with source verification, licensing, hardware, and approval gates.
+- [x] Assess SAM 3 / SAM 3.1 as an optional post-production segmentation/tracking candidate only.
+- [x] Assess V-JEPA 2 as research-only video-understanding work, not a generator.
+- [x] Keep Movie Gen as a research reference unless an official runnable release and compatible terms are verified.
+- [x] Update the machine-readable stack registry, selected stack documentation, and README.
+- [x] Merge the research-only integration into `main` through PR #6.
+- [ ] Benchmark SAM 3 only after separate approval, checkpoint access, license review, and target-GPU compatibility checks.
+- [ ] Define a measurable V-JEPA 2 evaluation task before considering any runtime experiment.
+
+No Meta model was installed or run. No generation dependencies, model weights, paid compute, or cloud jobs were added.
