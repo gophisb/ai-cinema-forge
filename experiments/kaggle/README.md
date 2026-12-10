@@ -1,12 +1,12 @@
-# Wan 2.2 — first cinematic MP4 test (Kaggle)
+# Wan 2.2 — fox and turtle first MP4 test (Kaggle)
 
 The single-notebook route for the first real video sample is:
 
 - Notebook: `wan22_i2v_smoke_test.ipynb`
 - Engine: ComfyUI native nodes + Wan 2.2 TI2V-5B
-- Input: one approved still image and a restrained shot prompt
-- First output target: portrait 480×832, 49 frames at 24 fps (about 2 seconds)
-- Output: `/kaggle/working/ai_cinema_forge_first_video.mp4`
+- Input: one portrait reference still showing a red fox and a tortoise; the notebook supplies the scene prompt
+- First output target: portrait 480×832, 73 frames at 24 fps (about 3.04 seconds)
+- Output: `/kaggle/working/ai_cinema_forge_fox_turtle.mp4`
 - Provenance: `ai_cinema_forge_first_video_provenance.json`
 
 ## Run from Android
@@ -61,4 +61,4 @@ For the user's seven-scene fictional story, use `duaa_story_7shots.ipynb` instea
 - Background: locally synthesized soft bowed-string-like ambient bed, not a real cello recording.
 - Final output: `/kaggle/working/ai_cinema_forge_duaa_story.mp4`.
 
-Import this notebook into Kaggle, enable GPU and Internet, then run all cells from top to bottom. It does not use the GitHub Actions sync workflow or Kaggle API credentials. The notebook has not yet been executed on a live Kaggle GPU; visual continuity between independently generated shots is not guaranteed.
+Import this notebook into Kaggle, enable GPU and Internet, then run all cells from top to bottom. It does not use the GitHub Actions sync workflow or Kaggle API credentials. The notebook is configured for the fox-and-turtle shot. It still requires a reference still to be uploaded in Kaggle. The notebook has not yet been executed on a live Kaggle GPU; output quality and runtime remain unverified.
