@@ -40,8 +40,13 @@ The architecture baseline is recorded in [docs/architecture/SELECTED_OPEN_STACK.
 - MP4 assembly: FFmpeg
 - Optional post-processing: RIFE and Real-ESRGAN
 - Secondary video benchmark: LongCat-Video
+- Meta AI research watch: SAM 3 (optional post-production research), V-JEPA 2 (research-only), Movie Gen (research reference only)
 
-These are curated candidates, not installed dependencies. Code and model-weight licenses are checked separately. The stack selection does not provide free GPU compute; no cloud host or paid service is selected.
+The Meta research assessment and reusable agent skill are documented in:
+- [Meta AI research assessment](docs/research/META_AI_RESEARCH_ASSESSMENT_2026-12-10.md)
+- [Meta AI research intelligence skill](skills/meta-ai-research-intelligence/SKILL.md)
+
+These are research candidates, not installed dependencies. Code and model-weight licenses are checked separately. The stack selection does not provide free GPU compute; no cloud host or paid service is selected.
 
 ## Architecture boundary
 
@@ -54,6 +59,8 @@ The web interface can run on a phone, but modern video-generation models general
 ## Governance
 
 Read [AGENTS.md](AGENTS.md), [PROJECT_STATE.md](PROJECT_STATE.md), [ARCHITECTURE.md](ARCHITECTURE.md), [REQUIREMENTS.md](REQUIREMENTS.md), [INVARIANTS.md](INVARIANTS.md), and [TASK_LEDGER.md](TASK_LEDGER.md) before making changes.
+
+The repository includes the reusable Meta research instructions at `skills/meta-ai-research-intelligence/SKILL.md`. Research findings never authorize installation, model downloads, or cloud execution by themselves.
 
 ## Current milestone
 
