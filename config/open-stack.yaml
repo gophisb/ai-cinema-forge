@@ -1,6 +1,6 @@
 schema_version: 1
 project: AI Cinema Forge
-decision_date: 2026-12-07
+decision_date: 2026-12-10
 status: curated-not-installed
 policy:
   paid_apis_allowed: false
@@ -69,6 +69,18 @@ components:
     license: MIT
     status: secondary-benchmark-candidate
     caveat: "Target VRAM and runtime remain unverified."
+  - id: sam3
+    role: optional-video-segmentation-and-tracking
+    upstream: https://github.com/facebookresearch/sam3
+    license: "SAM License (custom terms; not Apache/MIT)"
+    status: research-only
+    caveat: "Optional post-production candidate only; checkpoint access requires approval; official setup documents Python 3.12+, PyTorch 2.7+, CUDA 12.6+; audit terms and benchmark target GPU before use."
+  - id: vjepa2
+    role: research-video-understanding
+    upstream: https://github.com/facebookresearch/vjepa2
+    license: "Mostly MIT with separately licensed components; audit exact files, data and checkpoints"
+    status: research-only
+    caveat: "Not a video generator or turnkey quality scorer; define a measurable analysis task before any test."
 excluded:
   - id: ltx-2
     reason: "Model weights use LTX-2.x Community License; requires separate approval."
@@ -80,6 +92,14 @@ excluded:
     reason: "Model-specific license and commercial registration terms require review."
   - id: liveportrait
     reason: "Auxiliary face detector model has non-commercial restriction unless replaced or separately licensed."
+  - id: movie-gen
+    reason: "Research reference only; no official runnable code/checkpoint release with compatible terms was verified in this assessment."
+research:
+  meta_ai:
+    index: https://ai.meta.com/research/
+    skill: skills/meta-ai-research-intelligence/SKILL.md
+    assessment: docs/research/META_AI_RESEARCH_ASSESSMENT_2026-12-10.md
+    policy: "Research findings do not authorize installation, model downloads, paid compute, or runtime integration."
 runtime:
   gpu_host: null
   comfyui_version: null
