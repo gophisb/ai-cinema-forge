@@ -107,3 +107,23 @@ Added `experiments/kaggle/duaa_story_7shots.ipynb` on branch `feat/duaa-seven-sh
 - The notebook explicitly discloses that narration text is sent to Microsoft Edge TTS and that the synthetic music is not a real cello recording.
 
 **Execution status:** notebook authored and JSON-serialized; Python cells are syntax-checked locally. It has NOT been run on Kaggle. No GPU has been allocated, no model weights downloaded in a live session, and no video has been generated. Character identity may drift across independent text-to-video shots. The next required action is to import the notebook into Kaggle, enable GPU and Internet, and run it.
+
+
+## Meta AI research integration (2026-12-10)
+
+Merged through PR #6 (squash commit `c0e1bb81952765cc478adbbc2fc9931dde56db09`):
+- Added `skills/meta-ai-research-intelligence/SKILL.md` as reusable agent research instructions.
+- Added `docs/research/META_AI_RESEARCH_ASSESSMENT_2026-12-10.md` with official-source findings and adoption gates.
+- Updated `config/open-stack.yaml` and `docs/architecture/SELECTED_OPEN_STACK.md`.
+- Added Meta research links to the README.
+
+Decisions:
+- Wan 2.2 + ComfyUI remain the primary generation benchmark and runtime candidate.
+- SAM 3 is research-only and may later be tested as optional post-production segmentation/tracking; it is not a video generator. Its custom SAM License, gated checkpoints, and documented Python/PyTorch/CUDA requirements must be reviewed before any test.
+- V-JEPA 2 remains research-only for possible future video-understanding evaluation; it is not a generator or turnkey quality scorer.
+- Movie Gen remains a research reference; no compatible official runnable release was verified in this assessment.
+
+Scope and verification:
+- Documentation/configuration/skill only. No runtime packages, custom nodes, model weights, secrets, paid services, or GPU jobs were added or started.
+- Five changed files were fetched back from the feature branch and checked for expected content before merge.
+- No runtime or generation tests were run; the current first-video Kaggle blocker remains unchanged.
