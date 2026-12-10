@@ -1,7 +1,7 @@
 # Curated Open Media Stack
 
 Status: curated architecture baseline — NOT installed, downloaded, benchmarked, or production-approved.
-Decision date: 2026-12-07.
+Decision date: 2026-12-10.
 
 ## Decision summary
 
@@ -17,6 +17,18 @@ Decision date: 2026-12-07.
 | Frame interpolation | [RIFE](https://github.com/hzwer/ECCV2022-RIFE) | Optional motion smoothing | MIT code; inspect model files. | OPTIONAL |
 | Upscaling | [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN) | Optional frame enhancement | BSD-3-Clause code; verify weights. | OPTIONAL |
 | Secondary video | [LongCat-Video](https://github.com/meituan-longcat/LongCat-Video) | Long-video, continuation and I2V comparison | Repository states MIT for weights; target VRAM/runtime unknown. | SECONDARY |
+| Video segmentation / tracking | [Meta SAM 3](https://github.com/facebookresearch/sam3) | Optional subject masks, object isolation and tracking after generation | Custom SAM License; gated checkpoints; official setup currently documents Python 3.12+, PyTorch 2.7+, CUDA 12.6+. | RESEARCH-ONLY — optional post-production candidate |
+| Video understanding | [Meta V-JEPA 2](https://github.com/facebookresearch/vjepa2) | Possible future analysis/understanding experiments | Majority MIT, with separately licensed components; audit exact assets. Not a generator or turnkey quality scorer. | RESEARCH-ONLY |
+
+## Meta AI research integration
+
+The official [Meta AI Research index](https://ai.meta.com/research/) is now a monitored research source, not an automatic dependency source.
+
+- [SAM 3 / SAM 3.1](https://github.com/facebookresearch/sam3): the only current Meta candidate with a direct potential post-production role. It may be evaluated later for segmentation and tracking; it is not part of the first-video path.
+- [V-JEPA 2](https://github.com/facebookresearch/vjepa2): research-only until a measurable video-understanding task and benchmark are defined.
+- [Movie Gen](https://ai.meta.com/research/movie-gen/): research reference for generation/editing/audio. No official runnable release with compatible terms was verified for this project.
+
+The detailed assessment and integration gates are in [META_AI_RESEARCH_ASSESSMENT_2026-12-10.md](../research/META_AI_RESEARCH_ASSESSMENT_2026-12-10.md). The reusable agent instructions are in [meta-ai-research-intelligence skill](../../skills/meta-ai-research-intelligence/SKILL.md).
 
 ## Explicitly not selected
 
@@ -25,6 +37,7 @@ Decision date: 2026-12-07.
 - SkyReels V2: community-license review required.
 - CogVideoX: model-specific license and registration conditions require review.
 - LivePortrait: auxiliary InsightFace detector weights have non-commercial restrictions unless replaced or separately licensed.
+- Movie Gen: research reference only; a compatible official runnable model/checkpoint release was not verified in this assessment.
 - Paid APIs, Runway generation, paid credits and mandatory subscriptions are excluded from the baseline.
 
 ## Integration topology
@@ -38,9 +51,11 @@ Decision date: 2026-12-07.
              -> Wan 2.2 TI2V-5B (primary)
              -> LongCat-Video (secondary, not enabled)
         -> generated shots with provenance metadata
+        -> optional SAM 3 masks/tracking (future, not enabled)
         -> VoxCPM2 dialogue / narration (Arabic benchmark gate)
         -> FFmpeg timeline assembly and MP4 export
              -> RIFE / Real-ESRGAN only when justified by quality tests
+        -> optional V-JEPA 2 analysis research (not on critical path)
 
 ## Why this stack
 
@@ -50,6 +65,8 @@ Decision date: 2026-12-07.
 4. VoxCPM2 explicitly lists Arabic; Algerian Darija requires a human-reviewed benchmark.
 5. FFmpeg provides deterministic assembly. RIFE and Real-ESRGAN are optional, not automatic.
 6. LongCat is a genuine alternative, not a second mandatory engine.
+7. SAM 3 is a possible later post-production tool, not a generation engine; its custom license, checkpoint access and GPU needs block immediate adoption.
+8. V-JEPA 2 is research-only until it demonstrates value on a defined analysis task.
 
 ## Cost and deployment boundary
 
@@ -71,6 +88,7 @@ Decision date: 2026-12-07.
 - Prove model load, sample generation, decode and MP4 export.
 - Measure peak VRAM, wall time, dimensions, duration and failure rate.
 - Treat Wan's documented 24 GB 720p single-GPU path as the conservative baseline.
+- For SAM 3, separately verify access, terms, CUDA/PyTorch compatibility and short-clip inference before any post-production test.
 
 ### Creative quality
 - Compare candidates using the same reference, prompt, duration and settings.
@@ -83,6 +101,7 @@ Decision date: 2026-12-07.
 - [x] Curated component roles and initial selection recorded.
 - [x] Primary and secondary video engines documented.
 - [x] License and cost caveats recorded.
+- [x] Meta AI research candidates assessed without installing dependencies.
 - [ ] Exact revisions and hashes pinned.
 - [ ] GPU host and runtime versions established.
 - [ ] ComfyUI workflow smoke-tested.
@@ -90,6 +109,8 @@ Decision date: 2026-12-07.
 - [ ] VoxCPM2 Arabic/Darija benchmark completed.
 - [ ] Engine adapter implemented and tested.
 - [ ] MP4 export tested end-to-end.
+- [ ] SAM 3 optional post-production feasibility benchmark (not approved/started).
+- [ ] V-JEPA 2 analysis use case and benchmark (research only).
 
 ## Primary references
 
@@ -104,3 +125,7 @@ Decision date: 2026-12-07.
 - RIFE: https://github.com/hzwer/ECCV2022-RIFE
 - Real-ESRGAN: https://github.com/xinntao/Real-ESRGAN
 - LongCat-Video: https://github.com/meituan-longcat/LongCat-Video
+- Meta AI Research: https://ai.meta.com/research/
+- SAM 3: https://github.com/facebookresearch/sam3
+- V-JEPA 2: https://github.com/facebookresearch/vjepa2
+- Movie Gen: https://ai.meta.com/research/movie-gen/
