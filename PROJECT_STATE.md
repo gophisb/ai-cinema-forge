@@ -65,7 +65,7 @@ The detailed initial research remains in docs/research/OPEN_MEDIA_STACK_SCAN_202
 
 ## Current blocker
 
-Kaggle free GPU is the selected first-test route, but an actual GPU session has not yet been allocated. The corrected notebook pins the ComfyUI and official workflow-template commits and resolves exact public model revisions at runtime. No benchmark has been run, no generation engine has been exercised, and no MP4 has been produced. The earlier Runway Free video-generation attempt was blocked by plan entitlement; no paid generation was performed. The optional GitHub-to-Kaggle sync scaffold still requires credentials, but it is not needed for the direct notebook import/run path.
+Kaggle GPU execution is still required. No benchmark has been run and no MP4 has been produced. The earlier Runway Free video-generation attempt was blocked by plan entitlement; no paid generation was performed. The optional GitHub-to-Kaggle sync scaffold still requires credentials, but it is not needed for the direct notebook import/run path.
 
 ## Next actions
 
@@ -127,3 +127,15 @@ Scope and verification:
 - Documentation/configuration/skill only. No runtime packages, custom nodes, model weights, secrets, paid services, or GPU jobs were added or started.
 - Five changed files were fetched back from the feature branch and checked for expected content before merge.
 - No runtime or generation tests were run; the current first-video Kaggle blocker remains unchanged.
+
+
+## Fox-and-turtle first video preparation (2026-12-10)
+
+Updated `experiments/kaggle/wan22_i2v_smoke_test.ipynb` on `main`:
+- Replaced the generic prompt with the approved fox-and-tortoise action: fox bites the shell edge, recoils in surprise as if a tooth cracked; tortoise stays protected and unharmed.
+- Changed the target to portrait 480×832, 73 frames at 24 fps (about 3.04 seconds).
+- Set a stable seed and a scene-specific MP4 filename.
+- Lowered the preflight VRAM gate from 12 GiB to 8 GiB, aligned with the official ComfyUI Wan 2.2 TI2V-5B native-offloading guide. Actual device/runtime still needs live validation.
+- Updated the Kaggle run guide.
+
+**Remaining manual requirement:** the notebook still asks for one reference still image to be uploaded in its upload cell. The video has NOT been generated. The next step is to open the updated notebook in Kaggle, enable GPU and Internet, upload the fox-and-tortoise reference still, and run all cells.
