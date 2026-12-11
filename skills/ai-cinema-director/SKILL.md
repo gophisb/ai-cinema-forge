@@ -24,6 +24,24 @@ This skill is a directing and planning layer. It is not itself a video-generatio
 - Never put credentials, API keys, tokens, private user data, model weights, or generated media in Git.
 - Distinguish verified facts, assumptions, recommendations, and untested proposals in every report.
 
+## Research intelligence handoff
+
+Use the existing `skills/meta-ai-research-intelligence/SKILL.md` as the project's research reference when a concrete production question requires scientific or model research. Do not create another research skill or duplicate its catalog.
+
+The handoff is problem-driven:
+1. State the specific production bottleneck first (for example, identity drift, weak motion, poor image understanding, segmentation, or temporal inconsistency).
+2. Ask the Meta research skill to investigate only capabilities relevant to that bottleneck, prioritizing official Meta papers, repositories, model cards, licenses, and reproducible evidence.
+3. Return a concise research brief to the director containing: the capability, what it can and cannot do, evidence/source, license and access gates, hardware/runtime needs, estimated cost, and a minimal benchmark against the current baseline.
+4. The director decides whether the finding changes shot design, reference strategy, review criteria, or engine evaluation. Research findings do not automatically authorize downloads, dependencies, workflow edits, cloud jobs, or provider use.
+5. Keep the current Wan 2.2/ComfyUI first-video path unchanged unless a measured test demonstrates a clear benefit and the creator approves the change.
+
+Research priority:
+- Research only when it can resolve a named production problem or materially improve a measurable quality criterion.
+- Prefer one small, representative benchmark over broad tool exploration.
+- Mark untested claims and research-only candidates clearly.
+- If no practical advantage is demonstrated, record the finding and retain the existing workflow.
+- Do not let research postpone the first successful short video.
+
 ## Production workflow
 
 ### 1. Intake and story lock
